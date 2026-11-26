@@ -1,56 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Планы — Zvuk</title>
     <link rel="stylesheet" href="./static/styles/style.css" />
+    <link rel="stylesheet" href="./static/styles/styleplans.css" />
 </head>
 <body>
-    <nav>
-    <ul>
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="library.html">Библиотека</a></li>
-        <li><a href="#">Планы</a></li>
-        <li><a href="ContactInformation.html">Контакты</a></li>
-    </ul>
+    <!-- ================= ШАПКА ================= -->
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-header__logo">Zvuk</a>
 
-    <main style="padding: 40px 4%; text-align: center;">
-    <h1 style="font-size: 32px; margin-bottom: 8px;">Выберите свой план</h1>
-    <p style="color: #b3b3b3; margin-bottom: 40px;">Слушайте музыку без ограничений на любом устройстве.</p>
-    
-
-    <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
-        
-
-        <div style="background: #12141c; border: 1px solid #4f5d75; padding: 30px; border-radius: 16px; width: 280px; text-align: left; display: flex; flex-direction: column;">
-            <h3 style="margin: 0 0 10px 0; font-size: 22px;">Бесплатный</h3>
-            <span style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">0 BYN <span style="font-size: 14px; font-weight: normal; color: #b3b3b3;">/ всегда</span></span>
-            <ul style="padding-left: 20px; color: #b3b3b3; line-height: 1.8; margin-bottom: 30px; flex-grow: 1;">
-                <li>Музыка только онлайн</li>
-                <li>Есть реклама между треками</li>
-                <li>Стандартное качество звука</li>
-            </ul>
-            <a href="#" style="display: block; text-align: center; background: transparent; color: #fff; border: 2px solid #fff; padding: 12px; border-radius: 25px; text-decoration: none; font-weight: bold;">Поехали</a>
+            <!-- Горизонтальное меню (блочная вёрстка через flex) -->
+            <nav class="site-nav">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="library.html">Библиотека</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="plans.html">Планы</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="ContactInformation.html">Контакты</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
 
-  
-        <div style="background: linear-gradient(135deg, #12141c 0%, #1a102f 100%); border: 2px solid #1db954; padding: 30px; border-radius: 16px; width: 280px; text-align: left; display: flex; flex-direction: column; position: relative;">
-            <span style="position: absolute; top: -12px; right: 20px; background: #1db954; color: #000; padding: 4px 12px; font-size: 12px; font-weight: bold; border-radius: 12px;">ПОПУЛЯРНО</span>
-            <h3 style="margin: 0 0 10px 0; font-size: 22px; color: #1db954;">Премиум</h3>
-            <span style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">10.99 BYN <span style="font-size: 14px; font-weight: normal; color: #b3b3b3;">/ месяц</span></span>
-            <ul style="padding-left: 20px; color: #b3b3b3; line-height: 1.8; margin-bottom: 30px; flex-grow: 1;">
-                <li>Слушайте без интернета (офлайн)</li>
-                <li>Абсолютно никакой рекламы</li>
-                <li>Высокое Hi-Fi качество звука</li>
-                <li>Доступно на всех устройствах</li>
+    <!-- ================= ДВУХКОЛОНОЧНЫЙ КАРКАС (grid) ================= -->
+    <div class="page-layout">
+
+        <!-- КОЛОНКА 1: описание и преимущества -->
+        <aside class="page-sidebar">
+            <h1 class="page-sidebar__title">Выберите свой план</h1>
+            <p class="page-sidebar__lead">
+                Слушайте музыку без ограничений на любом устройстве.
+            </p>
+
+            <h2 class="page-sidebar__subtitle">Что входит во все планы</h2>
+            <ul class="feature-list">
+                <li class="feature-list__item">Каталог из миллионов треков</li>
+                <li class="feature-list__item">Умные плейлисты и рекомендации</li>
+                <li class="feature-list__item">Синхронизация между устройствами</li>
+                <li class="feature-list__item">Официальные клипы к трекам</li>
             </ul>
-            <a href="#" style="display: block; text-align: center; background: #1db954; color: #000; padding: 12px; border-radius: 25px; text-decoration: none; font-weight: bold; transition: 0.2s;">Попробовать 30 дней</a>
-        </div>
+
+            <h2 class="page-sidebar__subtitle">Чем отличаются планы</h2>
+            <ul class="feature-list feature-list--muted">
+                <li class="feature-list__item">Наличие рекламы между треками</li>
+                <li class="feature-list__item">Качество звука</li>
+                <li class="feature-list__item">Возможность offline-прослушивания</li>
+            </ul>
+
+            <p class="page-sidebar__note">
+                Не знаете, что выбрать? Начните с бесплатного плана,
+                премиум можно подключить в любой момент.
+            </p>
+        </aside>
+
+        <!-- КОЛОНКА 2: карточки тарифов -->
+        <main class="page-content">
+            <h2 class="page-content__title">Тарифные планы</h2>
+
+            <div class="plans-grid">
+
+                <article class="plan-card">
+                    <h3 class="plan-card__name">Бесплатный</h3>
+                    <p class="plan-card__price">
+                        0 BYN <span class="plan-card__period">/ всегда</span>
+                    </p>
+                    <ul class="plan-card__features">
+                        <li>Музыка только онлайн</li>
+                        <li>Есть реклама между треками</li>
+                        <li>Стандартное качество звука</li>
+                    </ul>
+                    <a href="#" class="plan-card__btn plan-card__btn--outline">Поехали</a>
+                </article>
+
+                <article class="plan-card plan-card--featured">
+                    <span class="plan-card__badge">ПОПУЛЯРНО</span>
+                    <h3 class="plan-card__name plan-card__name--accent">Премиум</h3>
+                    <p class="plan-card__price">
+                        10.99 BYN <span class="plan-card__period">/ месяц</span>
+                    </p>
+                    <ul class="plan-card__features">
+                        <li>Слушайте без интернета (офлайн)</li>
+                        <li>Абсолютно никакой рекламы</li>
+                        <li>Высокое Hi-Fi качество звука</li>
+                        <li>Доступно на всех устройствах</li>
+                    </ul>
+                    <a href="#" class="plan-card__btn plan-card__btn--accent">Попробовать 30 дней</a>
+                </article>
+
+            </div>
+        </main>
 
     </div>
-</main>
 
-</nav>
+    <script src="./static/scripts/player-core.js"></script>
+    <script src="./static/scripts/nav.js"></script>
+    <script src="./static/scripts/mini-player.js"></script>
 </body>
 </html>

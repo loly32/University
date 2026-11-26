@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Видеоокно — Zvuk</title>
+    <link rel="stylesheet" href="./static/styles/style.css" />
+    <link rel="stylesheet" href="./static/styles/styleplayer.css" />
+  </head>
+  <body class="float-window">
+    <!-- Заголовок окна: за него можно перетаскивать видео -->
+    <div class="float-drag-handle" id="drag-handle">
+      <span class="float-dot"></span>
+      <span class="float-title" id="float-title">Видеоряд трека</span>
+      <div class="float-actions">
+        <button type="button" class="float-btn" id="btn-hole" title="Закрепить поверх всех окон">📌</button>
+        <button type="button" class="float-btn" id="btn-close" title="Закрыть окно">✕</button>
+      </div>
+    </div>
+
+    <div class="float-stage">
+      <div id="yt-host" class="yt-host"></div>
+
+      <!-- Заглушка, пока трек не выбран -->
+      <div class="float-placeholder" id="float-placeholder">
+        <span class="float-placeholder-icon">🎬</span>
+        <p>Здесь появится официальный клип выбранного трека</p>
+      </div>
+
+      <!-- Подпись / подсказка, если клипа нет -->
+      <div class="float-caption" id="float-caption">
+        <span id="caption-track">Трек не выбран</span>
+        <span class="float-caption-badge" id="caption-source"></span>
+      </div>
+    </div>
+
+    <div class="float-footer">
+      <button type="button" class="float-btn wide" id="btn-playpause" title="Пауза/воспроизведение видео">❚❚</button>
+      <button type="button" class="float-btn wide" id="btn-reset" title="Вернуть окно на место">⟲ На место</button>
+      <span class="float-hint">Звук клипа отключён — играет аудиодорожка</span>
+    </div>
+
+    <script src="./static/scripts/player.js"></script>
+  </body>
+</html>

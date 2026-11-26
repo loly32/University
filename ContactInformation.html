@@ -1,113 +1,118 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Контакты — Zvuk</title>
     <link rel="stylesheet" href="./static/styles/style.css" />
+    <link rel="stylesheet" href="./static/styles/stylepages.css" />
   </head>
   <body>
-    <nav>
-      <ul>
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="library.html">Библиотека</a></li>
-        <li><a href="plans.html">Планы</a></li>
-        <li><a href="#">Контакты</a></li>
-      </ul>
+    <!-- ================= ШАПКА ================= -->
+    <header class="page-header">
+      <div class="page-header__inner">
+        <a href="index.html" class="page-header__logo">Zvuk</a>
 
-      <main style="padding: 40px 4%; max-width: 600px; margin: 0 auto">
-        <h1 style="font-size: 32px; margin-bottom: 12px; text-align: center">
-          Связаться с нами
-        </h1>
-        <p style="color: #b3b3b3; text-align: center; margin-bottom: 30px">
-          Возникли проблемы или есть предложения? Напишите нам!
+        <!-- Горизонтальное меню (Flexbox) -->
+        <nav class="site-nav">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li><a class="site-nav__link" href="library.html">Библиотека</a></li>
+            <li><a class="site-nav__link" href="plans.html">Планы</a></li>
+            <li><a class="site-nav__link" href="ContactInformation.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= ДВУХКОЛОНОЧНЫЙ КАРКАС (Grid) ================= -->
+    <div class="page-layout">
+
+      <!-- КОЛОНКА 1: контактная информация -->
+      <aside class="page-sidebar">
+        <h1 class="page-sidebar__title">Связаться с нами</h1>
+        <p class="page-sidebar__lead">
+          Возникли проблемы или есть предложения? Напишите нам —
+          отвечаем в течение рабочего дня.
         </p>
 
-        <form
-          style="
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            background: #12141c;
-            padding: 30px;
-            border-radius: 16px;
-          "
-        >
-          <div>
-            <label style="display: block; margin-bottom: 8px; color: #b3b3b3"
-              >Ваше имя</label
-            >
+        <h2 class="page-sidebar__subtitle">Контакты</h2>
+        <ul class="contact-list">
+          <li class="contact-list__item">
+            <span class="contact-list__icon">✉</span>
+            <span>support@zvuk.example</span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__icon">☎</span>
+            <span>+375 (29) 000-00-00</span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__icon">◷</span>
+            <span>Пн–Пт, 9:00–18:00</span>
+          </li>
+        </ul>
+
+        <h2 class="page-sidebar__subtitle">Перед обращением</h2>
+        <ul class="feature-list feature-list--muted">
+          <li class="feature-list__item">Проверьте раздел «Планы»</li>
+          <li class="feature-list__item">Укажите устройство и браузер</li>
+          <li class="feature-list__item">Опишите шаги, где возникла ошибка</li>
+        </ul>
+
+        <p class="page-sidebar__note">
+          Мы не запрашиваем пароли и данные банковских карт.
+        </p>
+      </aside>
+
+      <!-- КОЛОНКА 2: форма обратной связи -->
+      <main class="page-content">
+        <h2 class="page-content__title">Напишите нам</h2>
+        <p class="page-content__lead">
+          Заполните форму, и мы вернёмся с ответом на указанный email.
+        </p>
+
+        <form class="contact-form">
+          <div class="form-field">
+            <label class="form-field__label" for="contact-name">Ваше имя</label>
             <input
+              class="form-field__input"
               type="text"
-              style="
-                width: 100%;
-                padding: 12px;
-                background: #0b0c10;
-                border: 1px solid #4f5d75;
-                border-radius: 8px;
-                color: #fff;
-                box-sizing: border-box;
-              "
+              id="contact-name"
+              name="name"
               placeholder="Иван"
             />
           </div>
 
-          <div>
-            <label style="display: block; margin-bottom: 8px; color: #b3b3b3"
-              >Email для связи</label
-            >
+          <div class="form-field">
+            <label class="form-field__label" for="contact-email">Email для связи</label>
             <input
+              class="form-field__input"
               type="email"
-              style="
-                width: 100%;
-                padding: 12px;
-                background: #0b0c10;
-                border: 1px solid #4f5d75;
-                border-radius: 8px;
-                color: #fff;
-                box-sizing: border-box;
-              "
+              id="contact-email"
+              name="email"
               placeholder="example@mail.com"
             />
           </div>
 
-          <div>
-            <label style="display: block; margin-bottom: 8px; color: #b3b3b3"
-              >Сообщение</label
-            >
+          <div class="form-field">
+            <label class="form-field__label" for="contact-message">Сообщение</label>
             <textarea
-              rows="4"
-              style="
-                width: 100%;
-                padding: 12px;
-                background: #0b0c10;
-                border: 1px solid #4f5d75;
-                border-radius: 8px;
-                color: #fff;
-                box-sizing: border-box;
-                resize: none;
-              "
+              class="form-field__input"
+              id="contact-message"
+              name="message"
+              rows="5"
               placeholder="Ваш текст..."
             ></textarea>
           </div>
 
-          <button
-            type="button"
-            style="
-              background: #1db954;
-              color: #000;
-              padding: 14px;
-              border: none;
-              border-radius: 25px;
-              font-weight: bold;
-              cursor: pointer;
-              margin-top: 10px;
-            "
-          >
-            Отправить сообщение
-          </button>
+          <button type="button" class="form-submit">Отправить сообщение</button>
         </form>
       </main>
-    </nav>
+
+    </div>
+
+    <script src="./static/scripts/player-core.js"></script>
+    <script src="./static/scripts/nav.js"></script>
+    <script src="./static/scripts/mini-player.js"></script>
   </body>
 </html>

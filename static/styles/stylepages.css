@@ -1,0 +1,443 @@
+/* ================================================================
+   library.html и ContactInformation.html — блочная вёрстка
+   Способ: CSS Grid (двухколоночный каркас) + Flexbox (меню, карточки)
+   Вариант 13 (нечётный): двухколоночная вёрстка с горизонтальным меню
+   ================================================================ */
+
+/* ---------- 1. Шапка сайта ---------- */
+.page-header {
+    background-color: #2c3e50;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.page-header__inner {
+    display: flex;                 /* логотип и меню в одну строку */
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+
+.page-header__logo {
+    color: #1db954;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* ---------- 2. Горизонтальное меню (Flexbox) ---------- */
+.site-nav {
+    flex: 1;
+}
+
+.site-nav__list {
+    display: flex;                 /* блочная вёрстка меню вместо таблицы */
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.site-nav__link {
+    display: block;
+    padding: 14px 22px;
+    color: #9aa0a6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    position: relative;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.site-nav__link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 0;
+    height: 2px;
+    background-color: #1db954;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.site-nav__link:hover {
+    color: #1db954;
+    background-color: #34495e;
+    transform: translateY(-2px);
+}
+
+.site-nav__link:hover::after {
+    width: 60%;
+}
+
+/* Активная вкладка (ставится скриптом nav.js) */
+.site-nav__link.active {
+    color: #1db954;
+    background-color: rgba(29, 185, 84, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(29, 185, 84, 0.45);
+    font-weight: 600;
+}
+
+.site-nav__link.active::after {
+    width: 60%;
+}
+
+/* ---------- 3. Двухколоночный каркас (CSS Grid) ---------- */
+.page-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;   /* колонка 1 фиксирована, колонка 2 — резиновая */
+    gap: 40px;
+    align-items: start;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 4% 110px;
+    box-sizing: border-box;
+}
+
+/* ---------- 4. Колонка 1: сайдбар ---------- */
+.page-sidebar {
+    background: #12141c;
+    border: 1px solid #282828;
+    border-radius: 16px;
+    padding: 28px 24px;
+    position: sticky;
+    top: 90px;
+}
+
+.page-sidebar__title {
+    margin: 0 0 12px 0;
+    font-size: 26px;
+    line-height: 1.25;
+}
+
+.page-sidebar__lead {
+    margin: 0 0 26px 0;
+    color: #b3b3b3;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.page-sidebar__subtitle {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #1db954;
+}
+
+.page-sidebar__note {
+    margin: 22px 0 0 0;
+    padding-top: 18px;
+    border-top: 1px solid #282828;
+    color: #8a8a94;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ---------- 5. Списки (свои маркеры) ---------- */
+.feature-list {
+    margin: 0 0 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.feature-list__item {
+    position: relative;
+    padding: 7px 0 7px 24px;
+    font-size: 14px;
+    color: #d4d4d4;
+    line-height: 1.5;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.feature-list__item::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #1db954;
+    font-weight: bold;
+}
+
+.feature-list__item:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.feature-list--muted .feature-list__item {
+    color: #9aa0a6;
+}
+
+.feature-list--muted .feature-list__item::before {
+    content: "•";
+    color: #6f7680;
+}
+
+/* ---------- 6. Колонка 2: контент ---------- */
+.page-content {
+    min-width: 0;                  /* чтобы содержимое не выталкивало колонку */
+}
+
+.page-content__title {
+    margin: 0 0 8px 0;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.page-content__lead {
+    margin: 0 0 28px 0;
+    color: #b3b3b3;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ================================================================
+   7. БИБЛИОТЕКА: карточки плейлистов (CSS Grid)
+   ================================================================ */
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+.playlist-card {
+    display: flex;                  /* карточка — колонка из блоков */
+    flex-direction: column;
+    background: #12141c;
+    border: 1px solid #282828;
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    animation: cardFadeIn 0.45s ease both;
+}
+
+/* Каскадное появление карточек */
+.playlist-card:nth-child(1) { animation-delay: 0.05s; }
+.playlist-card:nth-child(2) { animation-delay: 0.12s; }
+.playlist-card:nth-child(3) { animation-delay: 0.19s; }
+.playlist-card:nth-child(4) { animation-delay: 0.26s; }
+.playlist-card:nth-child(5) { animation-delay: 0.33s; }
+.playlist-card:nth-child(6) { animation-delay: 0.40s; }
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Наведение: карточка приподнимается, обложка увеличивается */
+.playlist-card:hover {
+    transform: translateY(-6px);
+    border-color: #1db954;
+    background-color: #161822;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.playlist-card__cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;            /* строго квадратная обложка */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.playlist-card:hover .playlist-card__cover {
+    transform: scale(1.04);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Цветовые варианты обложек */
+.playlist-card__cover--green { background: #1db954; color: #000; }
+.playlist-card__cover--purple { background: #1a102f; color: #fff; }
+.playlist-card__cover--blue { background: #34495e; color: #fff; }
+.playlist-card__cover--dark { background: #12141c; border: 1px dashed #4f5d75; color: #8892b0; }
+
+.playlist-card__title {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.playlist-card__meta {
+    margin: 0;
+    color: #b3b3b3;
+    font-size: 13px;
+}
+
+/* ================================================================
+   8. КОНТАКТЫ: форма (Flexbox внутри)
+   ================================================================ */
+.contact-form {
+    display: flex;                  /* поля формы идут колонкой */
+    flex-direction: column;
+    gap: 18px;
+    background: #12141c;
+    border: 1px solid #282828;
+    border-radius: 16px;
+    padding: 30px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form:focus-within {
+    border-color: rgba(29, 185, 84, 0.5);
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.08);
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field__label {
+    margin-bottom: 8px;
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.form-field__input {
+    width: 100%;
+    padding: 12px 14px;
+    background: #0b0c10;
+    border: 1px solid #4f5d75;
+    border-radius: 8px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.form-field__input::placeholder {
+    color: #6f7680;
+}
+
+.form-field__input:focus {
+    outline: none;
+    border-color: #1db954;
+    background-color: #0e1015;
+    box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.15);
+}
+
+.form-field__input:hover {
+    border-color: #6f7680;
+}
+
+textarea.form-field__input {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-submit {
+    margin-top: 6px;
+    padding: 14px;
+    background: #1db954;
+    color: #000000;
+    border: none;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.form-submit:hover {
+    background: #1ed760;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 185, 84, 0.3);
+}
+
+.form-submit:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* Список контактных данных в сайдбаре */
+.contact-list {
+    margin: 0 0 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-list__item {
+    display: flex;                  /* иконка + текст в строку */
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #d4d4d4;
+    line-height: 1.5;
+}
+
+.contact-list__icon {
+    flex: 0 0 auto;
+    font-style: normal;
+    color: #1db954;
+}
+
+/* ---------- 9. Адаптивность ---------- */
+@media (max-width: 1024px) {
+    .page-layout {
+        grid-template-columns: 250px 1fr;
+        gap: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header__inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 4%;
+    }
+
+    .site-nav__list {
+        justify-content: center;
+    }
+
+    .page-layout {
+        grid-template-columns: 1fr;    /* одна колонка */
+        gap: 24px;
+        padding: 28px 4% 100px;
+    }
+
+    .page-sidebar {
+        position: static;              /* отключаем «залипание» на телефонах */
+    }
+
+    .page-content__title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-nav__link {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .contact-form {
+        padding: 20px;
+    }
+}

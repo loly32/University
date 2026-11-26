@@ -1,0 +1,196 @@
+/* ==================== ПЛАВАЮЩЕЕ ОКНО ВИДЕО ==================== */
+/* Стили этой страницы используются и для отдельного окна (window.open),
+   и для встроенной панели на главной странице. */
+
+body.float-window {
+    margin: 0;
+    background-color: #0b0c10;
+    color: #ffffff;
+    overflow: hidden;
+    user-select: none;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.float-drag-handle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: linear-gradient(135deg, #12141c 0%, #1a102f 100%);
+    border-bottom: 1px solid rgba(29, 185, 84, 0.35);
+    cursor: grab;
+}
+
+.float-drag-handle.dragging {
+    cursor: grabbing;
+}
+
+.float-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #1db954;
+    box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.7);
+    animation: floatPulse 1.8s ease-out infinite;
+    flex: 0 0 auto;
+}
+
+@keyframes floatPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.7); }
+    70%  { box-shadow: 0 0 0 9px rgba(29, 185, 84, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0); }
+}
+
+.float-title {
+    flex: 1;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    color: #e6e6e6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.float-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.float-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: #ffffff;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.float-btn:hover {
+    background-color: #1db954;
+    color: #000;
+    transform: scale(1.08);
+}
+
+.float-btn.active {
+    background-color: #1db954;
+    color: #000;
+}
+
+.float-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background-color: #000000;
+}
+
+.yt-host,
+.yt-host iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.float-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 45%, #1f2330 0%, #0b0c10 100%);
+    color: #8892b0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.float-placeholder.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.float-placeholder p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.float-placeholder-icon {
+    font-size: 30px;
+    animation: floatBob 2.8s ease-in-out infinite;
+}
+
+@keyframes floatBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+}
+
+.float-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #e6e6e6;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+
+#caption-track {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.float-caption-badge {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #1db954;
+    border: 1px solid rgba(29, 185, 84, 0.5);
+    border-radius: 4px;
+    padding: 1px 5px;
+    flex: 0 0 auto;
+}
+
+.float-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.float-btn.wide {
+    width: auto;
+    height: 24px;
+    border-radius: 12px;
+    padding: 0 12px;
+    font-size: 11px;
+}
+
+.float-hint {
+    margin-left: auto;
+    font-size: 10px;
+    color: #8a8a94;
+    text-align: right;
+    line-height: 1.3;
+}
+
+@media (max-width: 380px) {
+    .float-hint {
+        display: none;
+    }
+}

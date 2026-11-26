@@ -18,7 +18,7 @@
 
   <nav>
     <ul>
-        <li><a href="#">Главная</a></li>
+        <li><a href="index.html" class="active">Главная</a></li>
         <li><a href="library.html">Библиотека</a></li>
         <li><a href="plans.html">Планы</a></li>
         <li><a href="ContactInformation.html">Контакты</a></li>
@@ -28,6 +28,29 @@
 <!-- левая часть -->
 <header class="hero-split-container">
     <div class="hero-left-gallery">
+        <!-- Видео официального клипа (без звука) — над галереей -->
+        <div class="gallery-video-slot">
+            <div class="video-stage" id="video-stage">
+                <div class="video-stage-header">
+                    <span class="video-stage-title">🎬 Официальный клип трека</span>
+                    <button type="button" id="video-popout" class="video-open-btn" title="Открыть в отдельном окне">
+                        ⧉ Отдельное окно
+                    </button>
+                </div>
+                <div class="video-frame">
+                    <div id="mini-yt-host" class="mini-yt-host"></div>
+                    <div class="video-placeholder" id="video-placeholder">
+                        <span class="video-placeholder-icon">🎥</span>
+                        <p>Выберите трек — клип запустится без звука, играет аудиодорожка</p>
+                    </div>
+                </div>
+                <div class="video-stage-footer">
+                    <span id="video-now-title">Видео не выбрано</span>
+                    <span class="video-src-badge" id="video-src-badge"></span>
+                </div>
+            </div>
+        </div>
+
         <div class="gallery-grid">
             <div class="gallery-item item-1">
                 <img src="static/images/micro.jpg" alt="">
@@ -54,40 +77,150 @@
             <span class="badge">Музыкальный стриминг</span>
             <h1>Твой идеальный саундтрек</h1>
             <p>Миллионы треков, умные плейлисты и высокое Hi-Fi качество. Слушай бесплатно прямо сейчас.</p>
-            <a href="#" class="btn-listen">Слушать бесплатно</a>
+            <a href="#tracks" class="btn-listen">Слушать бесплатно</a>
         </div>
 
-        <div class="mini-player-section">
-            <h3>В тренде сегодня:</h3>
-            
-            
+        <div class="mini-player-section" id="tracks">
+            <div class="section-heading">
+                <h3>В тренде сегодня:</h3>
+                <span class="tracks-counter" id="tracks-counter">Всего треков: 0</span>
+            </div>
+
+            <!-- Поиск по трекам -->
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input
+                    type="text"
+                    id="track-search"
+                    class="search-input"
+                    placeholder="Поиск по названию или исполнителю..."
+                    autocomplete="off"
+                />
+                <button type="button" id="search-clear" class="search-clear" title="Очистить">✕</button>
+            </div>
+
+            <p class="search-empty" id="search-empty">Ничего не найдено. Попробуйте другой запрос.</p>
+
             <audio id="global-audio"></audio>
 
-            <div class="track-list">
+            <div class="track-list" id="track-list">
                 <!-- Трек 1 (Моргенштерн) -->
-                <div class="track-item" data-src="./static/music/Morgenshtern - Последняя Любовь.mp3">
-                <div class="track-cover-stub">▶</div>
-                <div class="track-details">
-                    <h4>Последняя Любовь</h4>
-                    <p>MORGENSHTERN</p>
+                <div class="track-item"
+                     data-src="./static/music/Morgenshtern - Последняя Любовь.mp3"
+                     data-video="ujfX2la-CXM" data-video-source="официальный клип">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Последняя Любовь</h4>
+                        <p>MORGENSHTERN</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
                 </div>
-                
-                <span class="track-time">--:--</span>
-            </div>
 
-            <!-- Трек 2 -->
-            <div class="track-item" data-src="./static/music/Morgenshtern - Повод.mp3">
-                <div class="track-cover-stub">▶</div>
-                <div class="track-details">
-                    <h4>Повод</h4>
-                    <p>MORGENSHTERN</p>
+                <!-- Трек 2 -->
+                <div class="track-item"
+                     data-src="./static/music/Morgenshtern - Повод.mp3"
+                     data-video="XMxXVC38XJI" data-video-source="клип исполнителя">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Повод</h4>
+                        <p>MORGENSHTERN</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
                 </div>
-                <span class="track-time">--:--</span>
+
+                <!-- Трек 3 -->
+                <div class="track-item"
+                     data-src="./static/music/MORGENSHTERN_Domoj.mp3"
+                     data-video="BQZpUadYHLo" data-video-source="клип исполнителя">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Домой</h4>
+                        <p>MORGENSHTERN</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
+                </div>
+
+                <!-- Трек 4 -->
+                <div class="track-item"
+                     data-src="./static/music/Элджей & FEDUK - Розовое вино.mp3"
+                     data-video="EjYAe1Bh0RE" data-video-source="караоке с оригинальным клипом">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Розовое вино</h4>
+                        <p>Элджей &amp; Feduk</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
+                </div>
+
+                <!-- Трек 5 -->
+                <div class="track-item"
+                     data-src="./static/music/Lsp - Монетка.mp3"
+                     data-video="4JDG2h1N1Z8" data-video-source="live-выступление">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Монетка</h4>
+                        <p>ЛСП</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
+                </div>
+
+                <!-- Трек 8 -->
+                <div class="track-item"
+                     data-src="./static/music/Хлеб feat. Cream Soda - Плачу На Техно.mp3"
+                     data-video="J0-b3uiR1Dc" data-video-source="кавер-клип">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Плачу на техно</h4>
+                        <p>Cream Soda &amp; Хлеб</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
+                </div>
+
+                <!-- Трек 9 -->
+                <div class="track-item"
+                     data-src="./static/music/MONATIK - Кружит.mp3"
+                     data-video="BfFK1oQaO80" data-video-source="официальный клип">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Кружит</h4>
+                        <p>Монатик</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
+                </div>
+
+                <!-- Трек 10 -->
+                <div class="track-item"
+                     data-src="./static/music/Три Дня Дождя - Отпускай.mp3"
+                     data-video="hUGh7cirnuA" data-video-source="кавер-клип">
+                    <div class="track-cover-stub">▶</div>
+                    <div class="track-details">
+                        <h4>Отпускай</h4>
+                        <p>Три дня дождя</p>
+                    </div>
+                    <span class="track-video-badge" title="Есть видеоряд">VIDEO</span>
+                    <span class="track-time">--:--</span>
+                </div>
             </div>
         </div>
-            <script src="static/scripts/index.js"></script>
-    </div>
 
+        <!-- Подсказка о поведении видео -->
+        <p class="video-hint">
+            Клип играет без звука — звучит выбранная аудиодорожка. Нажмите
+            <strong>«⧉ Отдельное окно»</strong>, чтобы вынести видео в компактное
+            перетаскиваемое окно: оно продолжит работать даже при переходе по вкладкам сайта.
+        </p>
+
+        <script src="static/scripts/player-core.js"></script>
+        <script src="static/scripts/nav.js"></script>
+        <script src="static/scripts/index.js"></script>
+    </div>
     
 <div id="bottom-player" class="bottom-player-panel">
     <div class="player-content">

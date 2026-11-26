@@ -1,47 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Библиотека — Zvuk</title>
     <link rel="stylesheet" href="./static/styles/style.css" />
+    <link rel="stylesheet" href="./static/styles/stylepages.css" />
 </head>
 <body>
-    <nav>
-    <ul>
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="#">Библиотека</a></li>
-        <li><a href="plans.html">Планы</a></li>
-        <li><a href="ContactInformation.html">Контакты</a></li>
-    </ul>
+    <!-- ================= ШАПКА ================= -->
+    <header class="page-header">
+        <div class="page-header__inner">
+            <a href="index.html" class="page-header__logo">Zvuk</a>
 
-    <main style="padding: 40px 4%;">
-    <h1 style="font-size: 32px; margin-bottom: 24px;">Моя медиатека</h1>
-    
-    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-        
-        <div style="background: #12141c; padding: 16px; border-radius: 12px; width: 200px; text-align: center;">
-            <div style="width: 100%; aspect-ratio: 1/1; background: #1db954; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #000; margin-bottom: 12px;">❤️</div>
-            <h3 style="margin: 0 0 6px 0; font-size: 16px;">Любимые треки</h3>
-            <p style="margin: 0; color: #b3b3b3; font-size: 14px;">124 трека</p>
+            <!-- Горизонтальное меню (Flexbox) -->
+            <nav class="site-nav">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li><a class="site-nav__link" href="library.html">Библиотека</a></li>
+                    <li><a class="site-nav__link" href="plans.html">Планы</a></li>
+                    <li><a class="site-nav__link" href="ContactInformation.html">Контакты</a></li>
+                </ul>
+            </nav>
         </div>
+    </header>
 
+    <!-- ================= ДВУХКОЛОНОЧНЫЙ КАРКАС (Grid) ================= -->
+    <div class="page-layout">
 
-        <div style="background: #12141c; padding: 16px; border-radius: 12px; width: 200px; text-align: center;">
-            <div style="width: 100%; aspect-ratio: 1/1; background: #1a102f; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 12px;">🔥</div>
-            <h3 style="margin: 0 0 6px 0; font-size: 16px;">Для тренировок</h3>
-            <p style="margin: 0; color: #b3b3b3; font-size: 14px;">42 трека</p>
-        </div>
+        <!-- КОЛОНКА 1: сайдбар -->
+        <aside class="page-sidebar">
+            <h1 class="page-sidebar__title">Моя медиатека</h1>
+            <p class="page-sidebar__lead">
+                Ваши плейлисты, любимые исполнители и сохранённые альбомы
+                собраны в одном месте.
+            </p>
 
-        <div style="background: #12141c; padding: 16px; border-radius: 12px; width: 200px; text-align: center;">
-            <div style="width: 100%; aspect-ratio: 1/1; background: #34495e; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 12px;">🌌</div>
-            <h3 style="margin: 0 0 6px 0; font-size: 16px;">Вечерний чилл</h3>
-            <p style="margin: 0; color: #b3b3b3; font-size: 14px;">18 треков</p>
-        </div>
+            <h2 class="page-sidebar__subtitle">Статистика</h2>
+            <ul class="feature-list">
+                <li class="feature-list__item">184 трека сохранено</li>
+                <li class="feature-list__item">12 плейлистов создано</li>
+                <li class="feature-list__item">36 исполнителей в избранном</li>
+            </ul>
+
+            <h2 class="page-sidebar__subtitle">Настройки</h2>
+            <ul class="feature-list feature-list--muted">
+                <li class="feature-list__item">Сортировать по дате добавления</li>
+                <li class="feature-list__item">Показывать только офлайн-треки</li>
+                <li class="feature-list__item">Скрывать прослушанные</li>
+            </ul>
+
+            <p class="page-sidebar__note">
+                Новые плейлисты появляются здесь автоматически, когда вы
+                сохраняете треки на главной странице.
+            </p>
+        </aside>
+
+        <!-- КОЛОНКА 2: карточки плейлистов -->
+        <main class="page-content">
+            <h2 class="page-content__title">Плейлисты</h2>
+            <p class="page-content__lead">
+                Быстрый доступ к подборкам, которые вы слушаете чаще всего.
+            </p>
+
+            <div class="library-grid">
+
+                <article class="playlist-card">
+                    <div class="playlist-card__cover playlist-card__cover--green">❤️</div>
+                    <h3 class="playlist-card__title">Любимые треки</h3>
+                    <p class="playlist-card__meta">124 трека</p>
+                </article>
+
+                <article class="playlist-card">
+                    <div class="playlist-card__cover playlist-card__cover--purple">🔥</div>
+                    <h3 class="playlist-card__title">Для тренировок</h3>
+                    <p class="playlist-card__meta">42 трека</p>
+                </article>
+
+                <article class="playlist-card">
+                    <div class="playlist-card__cover playlist-card__cover--blue">🌌</div>
+                    <h3 class="playlist-card__title">Вечерний чилл</h3>
+                    <p class="playlist-card__meta">18 треков</p>
+                </article>
+
+                <article class="playlist-card">
+                    <div class="playlist-card__cover playlist-card__cover--dark">＋</div>
+                    <h3 class="playlist-card__title">Создать плейлист</h3>
+                    <p class="playlist-card__meta">Новая подборка</p>
+                </article>
+
+            </div>
+        </main>
 
     </div>
-</main>
 
-</nav>
+    <script src="./static/scripts/player-core.js"></script>
+    <script src="./static/scripts/nav.js"></script>
+    <script src="./static/scripts/mini-player.js"></script>
 </body>
 </html>
