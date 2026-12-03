@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Контакты — Zvuk</title>
+    <link rel="stylesheet" href="./static/styles/style.css" />
+    <link rel="stylesheet" href="./static/styles/stylepages.css" />
+  </head>
+  <body>
+    <!-- ================= ШАПКА ================= -->
+    <header class="page-header">
+      <div class="page-header__inner">
+        <a href="index.html" class="page-header__logo">Zvuk</a>
+
+        <!-- Горизонтальное меню (Flexbox) -->
+        <nav class="site-nav">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="index.html">Главная</a></li>
+            <li><a class="site-nav__link" href="library.html">Библиотека</a></li>
+            <li><a class="site-nav__link" href="plans.html">Планы</a></li>
+            <li><a class="site-nav__link" href="ContactInformation.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ================= ДВУХКОЛОНОЧНЫЙ КАРКАС (Grid) ================= -->
+    <div class="page-layout">
+
+      <!-- КОЛОНКА 1: контактная информация -->
+      <aside class="page-sidebar">
+        <h1 class="page-sidebar__title">Связаться с нами</h1>
+        <p class="page-sidebar__lead">
+          Возникли проблемы или есть предложения? Напишите нам —
+          отвечаем в течение рабочего дня.
+        </p>
+
+        <h2 class="page-sidebar__subtitle">Контакты</h2>
+        <ul class="contact-list">
+          <li class="contact-list__item">
+            <span class="contact-list__icon">✉</span>
+            <span>support@zvuk.example</span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__icon">☎</span>
+            <span>+375 (29) 000-00-00</span>
+          </li>
+          <li class="contact-list__item">
+            <span class="contact-list__icon">◷</span>
+            <span>Пн–Пт, 9:00–18:00</span>
+          </li>
+        </ul>
+
+        <h2 class="page-sidebar__subtitle">Перед обращением</h2>
+        <ul class="feature-list feature-list--muted">
+          <li class="feature-list__item">Проверьте раздел «Планы»</li>
+          <li class="feature-list__item">Укажите устройство и браузер</li>
+          <li class="feature-list__item">Опишите шаги, где возникла ошибка</li>
+        </ul>
+
+        <p class="page-sidebar__note">
+          Мы не запрашиваем пароли и данные банковских карт.
+        </p>
+      </aside>
+
+      <!-- КОЛОНКА 2: форма обратной связи -->
+      <main class="page-content">
+        <h2 class="page-content__title">Напишите нам</h2>
+        <p class="page-content__lead">
+          Заполните форму, и мы вернёмся с ответом на указанный email.
+        </p>
+
+        <form class="contact-form">
+          <div class="form-field">
+            <label class="form-field__label" for="contact-name">Ваше имя</label>
+            <input
+              class="form-field__input"
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Иван"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="contact-email">Email для связи</label>
+            <input
+              class="form-field__input"
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="example@mail.com"
+            />
+          </div>
+
+          <div class="form-field">
+            <label class="form-field__label" for="contact-message">Сообщение</label>
+            <textarea
+              class="form-field__input"
+              id="contact-message"
+              name="message"
+              rows="5"
+              placeholder="Ваш текст..."
+            ></textarea>
+          </div>
+
+          <button type="button" class="form-submit">Отправить сообщение</button>
+        </form>
+      </main>
+
+    </div>
+
+    <script src="./static/scripts/player-core.js"></script>
+    <script src="./static/scripts/nav.js"></script>
+    <script src="./static/scripts/mini-player.js"></script>
+  </body>
+</html>

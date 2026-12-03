@@ -4,8 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="./static/vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="./static/styles/style.css" />
     <link rel="stylesheet" href="./static/styles/styleindex.css" />
+    <link rel="stylesheet" href="./static/styles/stylebootstrap.css" />
     
   </head>
   <body>
@@ -16,18 +18,36 @@
     />
 
 
-  <nav>
-    <ul>
-        <li><a href="index.html" class="active">Главная</a></li>
-        <li><a href="library.html">Библиотека</a></li>
-        <li><a href="plans.html">Планы</a></li>
-        <li><a href="ContactInformation.html">Контакты</a></li>
-    </ul>
-</nav>
+  <!-- ================= ШАПКА: Bootstrap navbar ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top app-navbar">
+        <div class="container">
 
-<!-- левая часть -->
-<header class="hero-split-container">
-    <div class="hero-left-gallery">
+            <a class="navbar-brand app-brand" href="index.html">Zvuk</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto site-nav__list">
+                    <li class="nav-item"><a class="nav-link site-nav__link" href="index.html">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link site-nav__link" href="library.html">Библиотека</a></li>
+                    <li class="nav-item"><a class="nav-link site-nav__link" href="plans.html">Планы</a></li>
+                    <li class="nav-item"><a class="nav-link site-nav__link" href="ContactInformation.html">Контакты</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+<!-- ================= КАРКАС BOOTSTRAP: две колонки ================= -->
+<main class="container py-4 py-lg-5">
+  <div class="row g-4 align-items-start">
+
+    <!-- ЛЕВАЯ КОЛОНКА: видео + галерея -->
+    <section class="col-12 col-lg-6 hero-left-gallery">
         <!-- Видео официального клипа (без звука) — над галереей -->
         <div class="gallery-video-slot">
             <div class="video-stage" id="video-stage">
@@ -68,11 +88,11 @@
               <img src="static/images/kevin-mccutcheon-TcSckNRL9J8-unsplash.jpg" alt="">
             </div>
         </div>
-    </div>
+    </section>
 
 
-    <!-- правая часть -->
-    <div class="hero-right-music">
+    <!-- ПРАВАЯ КОЛОНКА: плеер и треки -->
+    <section class="col-12 col-lg-6 hero-right-music">
         <div class="hero-text">
             <span class="badge">Музыкальный стриминг</span>
             <h1>Твой идеальный саундтрек</h1>
@@ -220,10 +240,10 @@
         <script src="static/scripts/player-core.js"></script>
         <script src="static/scripts/nav.js"></script>
         <script src="static/scripts/index.js"></script>
-    </div>
-    
-<div id="bottom-player" class="bottom-player-panel">
-    <div class="player-content">
+
+        <!-- ================= НИЖНИЙ ПЛЕЕР ================= -->
+        <div id="bottom-player" class="bottom-player-panel">
+            <div class="player-content">
         <div class="player-track-info">
             <div class="player-cover">▶</div>
             <div class="player-text">
@@ -253,10 +273,12 @@
     </div>
 </div>
 
+    </section>
+  </div>
+</main>
 
-</header>
 
 
-
-  </body>
+      <script src="./static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
 </html>

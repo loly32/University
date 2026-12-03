@@ -1,11 +1,11 @@
 /* ================================================================
    library.html и ContactInformation.html — блочная вёрстка
-   Способ: CSS Grid (двухколоночный каркас) + Flexbox (меню, карточки)
-   Вариант 13 (нечётный): двухколоночная вёрстка с горизонтальным меню
+   Способ: CSS Grid (каркас) + Flexbox (меню, карточки, форма)
+   Оформление полностью совпадает с plans.html (styleplans.css)
    ================================================================ */
 
-/* ---------- 1. Шапка сайта ---------- */
-.page-header {
+/* ---------- 1. Шапка сайта (как в plans) ---------- */
+.site-header {
     background-color: #2c3e50;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     position: sticky;
@@ -13,23 +13,27 @@
     z-index: 100;
 }
 
-.page-header__inner {
-    display: flex;                 /* логотип и меню в одну строку */
+.site-header__inner {
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 4%;
+    /* жёсткая высота: строка меню не дёргается между страницами */
+    height: 49px;
+    box-sizing: border-box;
 }
 
-.page-header__logo {
+.site-header__logo {
     color: #1db954;
     font-size: 20px;
     font-weight: bold;
     letter-spacing: 1px;
     text-decoration: none;
     white-space: nowrap;
+    line-height: 1;
 }
 
 /* ---------- 2. Горизонтальное меню (Flexbox) ---------- */
@@ -38,7 +42,7 @@
 }
 
 .site-nav__list {
-    display: flex;                 /* блочная вёрстка меню вместо таблицы */
+    display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
     gap: 4px;
@@ -47,16 +51,25 @@
     list-style: none;
 }
 
+.site-nav__item {
+    margin: 0;
+}
+
 .site-nav__link {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 14px 22px;
+    height: 49px;
     color: #9aa0a6;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 16px;
     font-weight: 500;
+    line-height: 1;
     text-decoration: none;
     border-radius: 6px;
     position: relative;
+    box-sizing: border-box;
     transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
 }
 
@@ -64,7 +77,7 @@
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 8px;
+    bottom: 4px;
     width: 0;
     height: 2px;
     background-color: #1db954;
@@ -82,7 +95,6 @@
     width: 60%;
 }
 
-/* Активная вкладка (ставится скриптом nav.js) */
 .site-nav__link.active {
     color: #1db954;
     background-color: rgba(29, 185, 84, 0.12);
@@ -94,10 +106,16 @@
     width: 60%;
 }
 
+.site-nav__link.active:hover {
+    background-color: rgba(29, 185, 84, 0.2);
+    color: #1ed760;
+    transform: translateY(-2px);
+}
+
 /* ---------- 3. Двухколоночный каркас (CSS Grid) ---------- */
 .page-layout {
     display: grid;
-    grid-template-columns: 300px 1fr;   /* колонка 1 фиксирована, колонка 2 — резиновая */
+    grid-template-columns: 320px 1fr;
     gap: 40px;
     align-items: start;
     max-width: 1280px;
@@ -116,6 +134,12 @@
     top: 90px;
 }
 
+/* ---------- 5. Колонка 2: контент ---------- */
+.page-content {
+    min-width: 0;
+}
+
+/* ---------- 6. Типографика (как в plans) ---------- */
 .page-sidebar__title {
     margin: 0 0 12px 0;
     font-size: 26px;
@@ -147,7 +171,20 @@
     line-height: 1.6;
 }
 
-/* ---------- 5. Списки (свои маркеры) ---------- */
+.page-content__title {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.page-content__lead {
+    margin: 0 0 24px 0;
+    color: #b3b3b3;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ---------- 7. Списки ---------- */
 .feature-list {
     margin: 0 0 24px 0;
     padding: 0;
@@ -164,16 +201,11 @@
 }
 
 .feature-list__item::before {
-    content: "✓";
+    content: "\2713";
     position: absolute;
     left: 0;
     color: #1db954;
     font-weight: bold;
-}
-
-.feature-list__item:hover {
-    color: #ffffff;
-    transform: translateX(3px);
 }
 
 .feature-list--muted .feature-list__item {
@@ -181,69 +213,204 @@
 }
 
 .feature-list--muted .feature-list__item::before {
-    content: "•";
+    content: "\2022";
     color: #6f7680;
 }
 
-/* ---------- 6. Колонка 2: контент ---------- */
-.page-content {
-    min-width: 0;                  /* чтобы содержимое не выталкивало колонку */
+.contact-list {
+    margin: 0 0 24px 0;
+    padding: 0;
+    list-style: none;
 }
 
-.page-content__title {
-    margin: 0 0 8px 0;
-    font-size: 30px;
+.contact-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    font-size: 14px;
+    color: #d4d4d4;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.contact-list__icon {
+    flex: 0 0 auto;
+    color: #1db954;
+}
+
+/* ---------- 8. Кнопки (в стиле сайта) ---------- */
+.btn-app,
+.btn-outline-app {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background-color 0.25s ease, border-color 0.25s ease,
+                color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-app {
+    background-color: #1db954;
+    border: 2px solid #1db954;
+    color: #000000;
+}
+
+.btn-app:hover,
+.btn-app:focus-visible {
+    background-color: #1ed760;
+    border-color: #1ed760;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 185, 84, 0.3);
+    outline: none;
+}
+
+.btn-app:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.btn-outline-app {
+    background-color: transparent;
+    border: 2px solid #4f5d75;
+    color: #ffffff;
+}
+
+.btn-outline-app:hover,
+.btn-outline-app:focus-visible {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.btn-outline-app:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* Состояние «включено» у кнопок-переключателей */
+.btn-outline-app[aria-pressed="true"] {
+    border-color: #1db954;
+    color: #1db954;
+    background-color: rgba(29, 185, 84, 0.12);
+}
+
+.btn-app--sm {
+    padding: 9px 18px;
+    font-size: 13px;
+}
+
+.btn-app--block {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+/* Группа кнопок в сайдбаре */
+.sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 24px 0;
+}
+
+.sidebar-actions .btn-outline-app {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 13px;
+    text-align: left;
+}
+
+/* ---------- 9. Вкладки ---------- */
+.app-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 20px 0;
+    padding: 0 0 0 0;
+    list-style: none;
+    border-bottom: 1px solid #282828;
+}
+
+.app-tabs__item {
+    margin: 0;
+}
+
+.app-tabs__link {
+    display: block;
+    padding: 12px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #9aa0a6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.app-tabs__link:hover {
+    color: #1db954;
+    border-bottom-color: rgba(29, 185, 84, 0.4);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.app-tabs__link.active {
+    color: #1db954;
+    border-bottom-color: #1db954;
     font-weight: 600;
 }
 
-.page-content__lead {
-    margin: 0 0 28px 0;
-    color: #b3b3b3;
-    font-size: 15px;
-    line-height: 1.6;
+.app-tabs__link:focus-visible {
+    outline: 1px solid rgba(29, 185, 84, 0.5);
+    outline-offset: -2px;
 }
 
-/* ================================================================
-   7. БИБЛИОТЕКА: карточки плейлистов (CSS Grid)
-   ================================================================ */
+/* Скрытая вкладка */
+.tab-pane {
+    display: none;
+    animation: tabFadeIn 0.3s ease both;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 10. Карточки плейлистов (Grid) ---------- */
 .library-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
 }
 
 .playlist-card {
-    display: flex;                  /* карточка — колонка из блоков */
+    display: flex;
     flex-direction: column;
-    background: #12141c;
+    background-color: #12141c;
     border: 1px solid #282828;
     border-radius: 14px;
-    padding: 16px;
+    padding: 14px;
     cursor: pointer;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-    animation: cardFadeIn 0.45s ease both;
+    animation: cardFadeIn 0.4s ease both;
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease, background-color 0.3s ease;
 }
 
-/* Каскадное появление карточек */
-.playlist-card:nth-child(1) { animation-delay: 0.05s; }
-.playlist-card:nth-child(2) { animation-delay: 0.12s; }
-.playlist-card:nth-child(3) { animation-delay: 0.19s; }
-.playlist-card:nth-child(4) { animation-delay: 0.26s; }
-.playlist-card:nth-child(5) { animation-delay: 0.33s; }
-.playlist-card:nth-child(6) { animation-delay: 0.40s; }
-
-@keyframes cardFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Наведение: карточка приподнимается, обложка увеличивается */
 .playlist-card:hover {
     transform: translateY(-6px);
     border-color: #1db954;
@@ -251,58 +418,69 @@
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
+@keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.playlist-card--hidden {
+    display: none;
+}
+
 .playlist-card__cover {
     width: 100%;
-    aspect-ratio: 1 / 1;            /* строго квадратная обложка */
+    aspect-ratio: 1 / 1;
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 34px;
-    margin-bottom: 14px;
-    overflow: hidden;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    font-size: 32px;
+    margin-bottom: 12px;
+    transition: transform 0.4s ease;
 }
 
 .playlist-card:hover .playlist-card__cover {
-    transform: scale(1.04);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transform: scale(1.05);
 }
 
-/* Цветовые варианты обложек */
-.playlist-card__cover--green { background: #1db954; color: #000; }
+.playlist-card__cover--green  { background: #1db954; color: #000; }
 .playlist-card__cover--purple { background: #1a102f; color: #fff; }
-.playlist-card__cover--blue { background: #34495e; color: #fff; }
-.playlist-card__cover--dark { background: #12141c; border: 1px dashed #4f5d75; color: #8892b0; }
+.playlist-card__cover--blue   { background: #34495e; color: #fff; }
+.playlist-card__cover--dark   { background: #12141c; border: 1px dashed #4f5d75; color: #8892b0; }
 
 .playlist-card__title {
-    margin: 0 0 6px 0;
-    font-size: 16px;
+    margin: 0 0 4px 0;
+    font-size: 15px;
     font-weight: 600;
+    line-height: 1.35;
 }
 
 .playlist-card__meta {
-    margin: 0;
+    margin: 0 0 12px 0;
     color: #b3b3b3;
     font-size: 13px;
+    line-height: 1.4;
 }
 
-/* ================================================================
-   8. КОНТАКТЫ: форма (Flexbox внутри)
-   ================================================================ */
+.playlist-card .btn-app--sm,
+.playlist-card .btn-outline-app {
+    margin-top: auto;
+}
+
+/* ---------- 11. Форма обратной связи (Flexbox) ---------- */
 .contact-form {
-    display: flex;                  /* поля формы идут колонкой */
+    display: flex;
     flex-direction: column;
     gap: 18px;
-    background: #12141c;
+    background-color: #12141c;
     border: 1px solid #282828;
     border-radius: 16px;
-    padding: 30px;
+    padding: 28px 24px;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-form:focus-within {
-    border-color: rgba(29, 185, 84, 0.5);
+    border-color: rgba(29, 185, 84, 0.45);
     box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.08);
 }
 
@@ -311,133 +489,277 @@
     flex-direction: column;
 }
 
-.form-field__label {
+.form-label {
     margin-bottom: 8px;
     color: #b3b3b3;
     font-size: 14px;
+    line-height: 1.4;
 }
 
-.form-field__input {
+.form-input {
     width: 100%;
     padding: 12px 14px;
-    background: #0b0c10;
+    background-color: #0b0c10;
     border: 1px solid #4f5d75;
     border-radius: 8px;
     color: #ffffff;
-    font-family: inherit;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 15px;
+    line-height: 1.4;
     box-sizing: border-box;
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.form-field__input::placeholder {
+.form-input::placeholder {
     color: #6f7680;
 }
 
-.form-field__input:focus {
+.form-input:hover {
+    border-color: #6f7680;
+}
+
+.form-input:focus {
     outline: none;
     border-color: #1db954;
     background-color: #0e1015;
     box-shadow: 0 0 0 3px rgba(29, 185, 84, 0.15);
 }
 
-.form-field__input:hover {
-    border-color: #6f7680;
-}
-
-textarea.form-field__input {
+textarea.form-input {
     resize: vertical;
-    min-height: 110px;
+    min-height: 120px;
 }
 
-.form-submit {
-    margin-top: 6px;
-    padding: 14px;
-    background: #1db954;
-    color: #000000;
-    border: none;
-    border-radius: 25px;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
 }
 
-.form-submit:hover {
-    background: #1ed760;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(29, 185, 84, 0.3);
+.form-actions .btn-app,
+.form-actions .btn-outline-app {
+    flex: 1 1 200px;
 }
 
-.form-submit:active {
-    transform: translateY(0) scale(0.99);
+/* Сообщение о результате отправки */
+.form-status {
+    display: none;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.4;
 }
 
-/* Список контактных данных в сайдбаре */
-.contact-list {
-    margin: 0 0 24px 0;
+.form-status.visible {
+    display: block;
+    animation: tabFadeIn 0.3s ease both;
+}
+
+.form-status--ok {
+    background-color: rgba(29, 185, 84, 0.12);
+    border: 1px solid rgba(29, 185, 84, 0.5);
+    color: #1ed760;
+}
+
+.form-status--error {
+    background-color: rgba(231, 76, 60, 0.12);
+    border: 1px solid rgba(231, 76, 60, 0.5);
+    color: #e74c3c;
+}
+
+/* ---------- 12. Частые вопросы ---------- */
+.faq-list {
+    margin: 0;
     padding: 0;
     list-style: none;
-}
-
-.contact-list__item {
-    display: flex;                  /* иконка + текст в строку */
-    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    padding: 8px 0;
-    font-size: 14px;
-    color: #d4d4d4;
-    line-height: 1.5;
 }
 
-.contact-list__icon {
-    flex: 0 0 auto;
-    font-style: normal;
+.faq-item {
+    background-color: #12141c;
+    border: 1px solid #282828;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+}
+
+.faq-item:hover {
+    border-color: #34495e;
+}
+
+.faq-item__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 20px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.faq-item__question:hover {
     color: #1db954;
+    background-color: rgba(255, 255, 255, 0.03);
 }
 
-/* ---------- 9. Адаптивность ---------- */
+.faq-item__question:focus-visible {
+    outline: 1px solid rgba(29, 185, 84, 0.5);
+    outline-offset: -2px;
+}
+
+.faq-item__mark {
+    flex: 0 0 auto;
+    color: #1db954;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.faq-item__answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    color: #b3b3b3;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.faq-item.open .faq-item__answer {
+    max-height: 240px;
+    padding: 0 20px 18px;
+}
+
+/* ---------- 13. Адаптивность: три вида экранов ---------- */
+/* Планшет */
 @media (max-width: 1024px) {
     .page-layout {
-        grid-template-columns: 250px 1fr;
+        grid-template-columns: 260px 1fr;
         gap: 28px;
+    }
+
+    .page-sidebar {
+        padding: 24px 20px;
     }
 }
 
+/* Маленький экран */
 @media (max-width: 768px) {
-    .page-header__inner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 8px 4%;
-    }
-
-    .site-nav__list {
-        justify-content: center;
-    }
-
     .page-layout {
-        grid-template-columns: 1fr;    /* одна колонка */
-        gap: 24px;
+        grid-template-columns: 1fr;
+        gap: 20px;
         padding: 28px 4% 100px;
     }
 
     .page-sidebar {
-        position: static;              /* отключаем «залипание» на телефонах */
+        position: static;
     }
 
+    .page-sidebar__title {
+        font-size: 22px;
+    }
+
+    .page-content__title {
+        font-size: 20px;
+    }
+
+    /* Меню остаётся в одну строку и не увеличивает шапку */
+    .site-header__inner {
+        height: 49px;
+        min-height: 49px;
+        gap: 10px;
+    }
+
+    .site-nav__list {
+        flex-wrap: nowrap;
+    }
+
+    .site-nav__link {
+        padding: 0 10px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .library-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 14px;
+    }
+}
+
+/* Очень маленький экран */
+@media (max-width: 420px) {
+    .site-header__logo {
+        font-size: 16px;
+    }
+
+    .site-nav__link {
+        padding: 0 7px;
+        font-size: 13px;
+    }
+
+    .app-tabs__link {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .contact-form {
+        padding: 20px 16px;
+    }
+
+    .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Большой экран */
+@media (min-width: 1200px) {
     .page-content__title {
         font-size: 24px;
     }
 }
 
-@media (max-width: 420px) {
-    .site-nav__link {
-        padding: 12px 14px;
-        font-size: 14px;
-    }
+/* Кнопки-переключатели в сайдбаре: подсветка активного состояния */
+.sidebar-actions .btn-outline-app {
+    position: relative;
+    padding-left: 34px;
+}
 
-    .contact-form {
-        padding: 20px;
-    }
+.sidebar-actions .btn-outline-app::before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+    border-radius: 50%;
+    border: 2px solid #6f7680;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.sidebar-actions .btn-outline-app[aria-pressed="true"]::before {
+    background-color: #1db954;
+    border-color: #1db954;
+}
+
+/* Карточка «Создать плейлист» */
+.playlist-card--create {
+    border-style: dashed;
+    background-color: rgba(18, 20, 28, 0.6);
+}
+
+.playlist-card--create:hover {
+    border-color: #1db954;
+    background-color: rgba(29, 185, 84, 0.06);
 }

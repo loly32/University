@@ -194,8 +194,19 @@
 
 .page-content__title {
     margin: 0 0 24px 0;
-    font-size: 22px;
+    font-size: 24px;
     font-weight: 600;
+}
+
+/* Мобильные: уменьшаем заголовки так же, как на «Библиотеке» и «Контактах» */
+@media (max-width: 768px) {
+    .page-sidebar__title {
+        font-size: 22px;
+    }
+
+    .page-content__title {
+        font-size: 20px;
+    }
 }
 
 /* ---------- 7. Карточки тарифов (CSS Grid) ---------- */
@@ -322,14 +333,26 @@
 
 /* Мобильные: колонки идут одна под другой */
 @media (max-width: 768px) {
+    /* Шапка остаётся однострочной — высота та же, что и на других страницах */
     .site-header__inner {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 8px 4%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        height: 49px;
+        min-height: 49px;
+        padding: 0 4%;
+        gap: 10px;
     }
 
     .site-nav__list {
-        justify-content: center;
+        justify-content: flex-end;
+        flex-wrap: nowrap;
+    }
+
+    .site-nav__link {
+        padding: 0 10px;
+        font-size: 14px;
+        white-space: nowrap;
     }
 
     .page-layout {
@@ -344,8 +367,22 @@
 }
 
 @media (max-width: 420px) {
+    .site-header__logo {
+        font-size: 16px;
+    }
+
     .site-nav__link {
-        padding: 12px 14px;
-        font-size: 14px;
+        padding: 0 7px;
+        font-size: 13px;
+    }
+}
+
+/* На узких экранах пункты меню сохраняют ту же высоту, что и шапка */
+@media (max-width: 768px) {
+    .site-nav__link {
+        height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 }
